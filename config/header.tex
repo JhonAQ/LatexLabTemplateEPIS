@@ -1,26 +1,40 @@
-% ====================================================================
-% CONFIGURACIÓN DEL HEADER (Tabla en formato oficial EPIS)
-% ====================================================================
-
-% Comando para generar el header en formato de tabla
 \newcommand{\generarHeader}{
 \noindent
-{\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{|p{4cm}|p{8.5cm}|p{2.5cm}|}
+{\renewcommand{\arraystretch}{1.0}
+% Tabla que ocupa todo el ancho del texto disponible
+\begin{tabular*}{\textwidth}{|p{3.5cm}|@{\extracolsep{\fill}}p{9cm}|p{2.2cm}|}
 \hline
-\centering\raisebox{-0.4\height}{\includegraphics[height=1.2cm]{assets/images/logo-epis.png}}
-&
+% --- COLUMNA 1: LOGO EPIS ---
 \centering
-{\fontsize{9}{11}\selectfont\textbf{UNIVERSIDAD NACIONAL DE SAN AGUSTÍN} \\
-\textbf{FACULTAD DE INGENIERÍA DE PRODUCCIÓN Y SERVICIOS} \\
-\textbf{ESCUELA PROFESIONAL DE INGENIERÍA DE SISTEMA}}
+\includegraphics[height=1.2cm]{assets/images/logo-epis.png}
 &
-\centering\raisebox{-0.4\height}{\includegraphics[height=1.2cm]{assets/images/logo-abet.png}}
+% --- COLUMNA 2: TÍTULO ---
+\centering
+{\fontsize{9}{11}\selectfont
+\textbf{UNIVERSIDAD NACIONAL DE SAN AGUSTÍN} \\
+\textbf{FACULTAD DE INGENIERÍA DE PRODUCCIÓN Y SERVICIOS} \\
+\textbf{ESCUELA PROFESIONAL DE INGENIERÍA DE SISTEMAS}}
+&
+% --- COLUMNA 3: LOGO ABET ---
+\centering
+\includegraphics[height=1.2cm]{assets/images/logo-abet.png}
 \tabularnewline
 \hline
-\multicolumn{3}{|l|}{\fontsize{8}{10}\selectfont\textbf{Formato:} Guía de Práctica de Laboratorio / Talleres / Centros de Simulación} \\
+% --- FILA 2: FORMATO ---
+\multicolumn{3}{|l|}{
+    \hspace{2mm}
+    {\fontsize{8}{10}\selectfont\textbf{Formato:} Guía de Práctica de Laboratorio / Talleres / Centros de Simulación}
+} \\
 \hline
-{\fontsize{8}{10}\selectfont\textbf{Aprobación:} 2022/03/01} & {\fontsize{8}{10}\selectfont\textbf{Código:} GUIA-PRLE-001} & {\fontsize{8}{10}\selectfont\textbf{Página:} 1} \\
+% --- FILA 3: DATOS ---
+\hspace{2mm}
+{\fontsize{8}{10}\selectfont\textbf{Aprobación:} 2022/03/01} 
+& 
+\hspace{2mm}
+{\fontsize{8}{10}\selectfont\textbf{Código:} GUIA-PRLE-001} 
+& 
+\hspace{2mm}
+{\fontsize{8}{10}\selectfont\textbf{Página:} 1} \\
 \hline
-\end{tabular}}
+\end{tabular*}}
 }
