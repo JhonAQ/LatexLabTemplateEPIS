@@ -1,36 +1,26 @@
 % ====================================================================
-% CONFIGURACIÓN DEL HEADER (Encabezado en todas las páginas)
+% CONFIGURACIÓN DEL HEADER (Tabla en formato oficial EPIS)
 % ====================================================================
 
-\fancypagestyle{fancy}{
-    \fancyhf{} % Limpiar headers y footers
-    
-    % Header izquierdo: Logo EPIS
-    \fancyhead[L]{%
-        \includegraphics[height=1.5cm]{assets/images/logo-epis.png}
-    }
-    
-    % Header centro: Información de la universidad
-    \fancyhead[C]{%
-        \begin{tabular}{c}
-            \textbf{\small Universidad Nacional de San Agustín de Arequipa} \\
-            \textbf{\small Escuela Profesional de Ingeniería de Sistemas} \\
-            \small Laboratorio de \asignatura
-        \end{tabular}
-    }
-    
-    % Header derecho: Logo ABET
-    \fancyhead[R]{%
-        \includegraphics[height=1.5cm]{assets/images/logo-abet.png}
-    }
-    
-    % Footer: Número de página
-    \fancyfoot[C]{\thepage}
-    
-    % Línea separadora del header
-    \renewcommand{\headrulewidth}{0.4pt}
-    \renewcommand{\footrulewidth}{0.4pt}
+% Comando para generar el header en formato de tabla
+\newcommand{\generarHeader}{
+\noindent
+{\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|p{4cm}|p{8.5cm}|p{2.5cm}|}
+\hline
+\centering\raisebox{-0.4\height}{\includegraphics[height=1.2cm]{assets/images/logo-epis.png}}
+&
+\centering
+{\fontsize{9}{11}\selectfont\textbf{UNIVERSIDAD NACIONAL DE SAN AGUSTÍN} \\
+\textbf{FACULTAD DE INGENIERÍA DE PRODUCCIÓN Y SERVICIOS} \\
+\textbf{ESCUELA PROFESIONAL DE INGENIERÍA DE SISTEMA}}
+&
+\centering\raisebox{-0.4\height}{\includegraphics[height=1.2cm]{assets/images/logo-abet.png}}
+\tabularnewline
+\hline
+\multicolumn{3}{|l|}{\fontsize{8}{10}\selectfont\textbf{Formato:} Guía de Práctica de Laboratorio / Talleres / Centros de Simulación} \\
+\hline
+{\fontsize{8}{10}\selectfont\textbf{Aprobación:} 2022/03/01} & {\fontsize{8}{10}\selectfont\textbf{Código:} GUIA-PRLE-001} & {\fontsize{8}{10}\selectfont\textbf{Página:} 1} \\
+\hline
+\end{tabular}}
 }
-
-% Altura del header
-\setlength{\headheight}{50pt}
