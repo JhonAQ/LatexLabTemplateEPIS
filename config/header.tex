@@ -1,18 +1,22 @@
 \newcommand{\generarHeader}{
 \noindent
-{\renewcommand{\arraystretch}{1.0}
-% Tabla que ocupa todo el ancho del texto disponible
-\begin{tabular*}{\textwidth}{|p{3.5cm}|@{\extracolsep{\fill}}p{9cm}|p{2.2cm}|}
+{
+\renewcommand{\arraystretch}{1.0}
+% --- AJUSTE DE COLUMNAS ---
+% 1. Izquierda: Aumenté a 3.8cm para acomodar el logo más grande.
+% 2. Derecha: 2.4cm para el logo de ABET.
+% 3. Centro: \dimexpr\textwidth-6.8cm\relax -> Calcula el espacio restante exacto.
+\begin{tabular}{|m{5cm}|m{\dimexpr\textwidth-9.95cm\relax}|m{3.3cm}|}
 \hline
-% --- COLUMNA 1: LOGO EPIS ---
+% --- COLUMNA 1: LOGO EPIS (MÁS GRANDE) ---
 \centering
-\includegraphics[height=1.2cm]{assets/images/logo-epis.png}
+\includegraphics[height=1.75cm]{assets/images/logo-epis.png} 
 &
 % --- COLUMNA 2: TÍTULO ---
 \centering
 {\fontsize{9}{11}\selectfont
 \textbf{UNIVERSIDAD NACIONAL DE SAN AGUSTÍN} \\
-\textbf{FACULTAD DE INGENIERÍA DE PRODUCCIÓN Y SERVICIOS} \\
+\textbf{FACULTAD DE INGENIERÍA DE PRODUCCIÓN Y SERVICIOS} \\[-4pt]
 \textbf{ESCUELA PROFESIONAL DE INGENIERÍA DE SISTEMAS}}
 &
 % --- COLUMNA 3: LOGO ABET ---
@@ -20,21 +24,18 @@
 \includegraphics[height=1.2cm]{assets/images/logo-abet.png}
 \tabularnewline
 \hline
-% --- FILA 2: FORMATO ---
-\multicolumn{3}{|l|}{
-    \hspace{2mm}
+% --- FILA 2: FORMATO (ALINEADO A LA IZQUIERDA COMO LA FOTO) ---
+\multicolumn{3}{|c|}{
+    \hspace{2mm} % Margen para que no se pegue a la línea
     {\fontsize{8}{10}\selectfont\textbf{Formato:} Guía de Práctica de Laboratorio / Talleres / Centros de Simulación}
 } \\
 \hline
-% --- FILA 3: DATOS ---
-\hspace{2mm}
-{\fontsize{8}{10}\selectfont\textbf{Aprobación:} 2022/03/01} 
+% --- FILA 3: DATOS (ALINEADOS A LA IZQUIERDA COMO LA FOTO) ---
+\hspace{2mm}\centering{\fontsize{8}{10}\selectfont\textbf{Aprobación: 2022/03/01} }
 & 
-\hspace{2mm}
-{\fontsize{8}{10}\selectfont\textbf{Código:} GUIA-PRLE-001} 
+\hspace{2mm}\centering{\fontsize{8}{10}\selectfont\textbf{Código: GUIA-PRLE-001} }
 & 
-\hspace{2mm}
-{\fontsize{8}{10}\selectfont\textbf{Página:} 1} \\
+\hspace{2mm}\hfill{\fontsize{8}{10}\selectfont\textbf{Página:} 1} \\
 \hline
-\end{tabular*}}
+\end{tabular}}
 }
