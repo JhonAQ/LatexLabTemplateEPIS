@@ -28,33 +28,30 @@
 % ====================================================================
 \begin{document}
 
-% Aplicar header a todas las páginas
-\pagestyle{fancy}
+\pagestyle{empty}
 
 % ====================================================================
-% PORTADA / INFORMACIÓN BÁSICA
+% HEADER EN FORMATO DE TABLA
 % ====================================================================
-\input{sections/portada}
-
-\vspace{1em}
-
-% ====================================================================
-% SOLUCIÓN Y RESULTADOS
-% ====================================================================
-\input{sections/solucion-resultados}
-
-\vspace{1em}
-
-% ====================================================================
-% RETROALIMENTACIÓN GENERAL
-% ====================================================================
-\input{sections/retroalimentacion}
-
-\vspace{1em}
-
-% ====================================================================
-% REFERENCIAS Y BIBLIOGRAFÍA
-% ====================================================================
-\input{sections/referencias}
+\noindent
+\begin{tabular}{|p{4cm}|p{8.5cm}|p{2.5cm}|}
+\hline
+\centering
+\includegraphics[width=3.5cm]{assets/images/logo-epis.png}
+&
+\centering
+\textbf{UNIVERSIDAD NACIONAL DE SAN AGUSTÍN} \\
+\textbf{FACULTAD DE INGENIERÍA DE PRODUCCIÓN Y SERVICIOS} \\
+\textbf{ESCUELA PROFESIONAL DE INGENIERÍA DE SISTEMA}
+&
+\centering
+\includegraphics[width=2cm]{assets/images/logo-abet.png}
+\tabularnewline
+\hline
+\multicolumn{3}{|l|}{\textbf{Formato:} Guía de Práctica de Laboratorio / Talleres / Centros de Simulación} \\
+\hline
+\textbf{Aprobación:} 2022/03/01 & \textbf{Código:} GUIA-PRLE-001 & \textbf{Página:} 1 \\
+\hline
+\end{tabular}
 
 \end{document}
