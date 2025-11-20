@@ -1,0 +1,82 @@
+# ====================================================================
+# .gitignore para Plantilla LaTeX - EPIS
+# ====================================================================
+
+# Archivos PDF generados
+*.pdf
+
+# Archivos auxiliares de LaTeX
+*.aux
+*.lof
+*.lot
+*.fls
+*.out
+*.toc
+*.fmt
+*.fot
+*.cb
+*.cb2
+.*.lb
+
+# Documentos intermedios de LaTeX
+*.dvi
+*.xdv
+*-converted-to.*
+
+# Archivos de bibliografía
+*.bbl
+*.bcf
+*.blg
+*-blx.aux
+*-blx.bib
+*.run.xml
+
+# Build tools (latexmk, synctex, etc.)
+*.fdb_latexmk
+*.synctex
+*.synctex(busy)
+*.synctex.gz
+*.synctex.gz(busy)
+*.pdfsync
+
+# Minted (syntax highlighting)
+_minted*/
+*.pyg
+
+# Directorios de compilación
+build/
+out/
+dist/
+
+# Logs
+*.log
+
+# Archivos de sistema operativo
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+*.swp
+*.swo
+*~
+.directory
+
+# Editores de texto / IDEs
+.vscode/
+.idea/
+*.sublime-*
+*.code-workspace
+.texpadtmp/
+*.synctex.gz(busy)
+
+# Archivos de backup
+*.bak
+*.backup
+*~
+
+# Archivos temporales
+*.tmp
+*.temp

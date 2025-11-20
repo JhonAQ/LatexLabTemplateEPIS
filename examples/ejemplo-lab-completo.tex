@@ -1,0 +1,251 @@
+% ====================================================================
+% EJEMPLO DE LABORATORIO COMPLETO
+% ====================================================================
+% Este es un ejemplo de cómo quedaría un laboratorio completo
+% usando la plantilla EPIS
+%
+% Para usar este ejemplo:
+% 1. Copia el contenido de este archivo
+% 2. Pégalo en los archivos correspondientes en sections/
+% 3. O úsalo como referencia para escribir tu propio contenido
+% ====================================================================
+
+% EJEMPLO DE config/lab-info.tex
+% ====================================================================
+%
+% \newcommand{\asignatura}{Programación Web 2}
+% \newcommand{\titulopractica}{Desarrollo de API REST con Node.js y Express}
+% \newcommand{\nropractica}{03}
+% \newcommand{\aniolectivo}{2024-2025}
+% \newcommand{\semestre}{VI}
+% \newcommand{\fechapresentacion}{15 de Noviembre de 2025}
+% \newcommand{\horapresentacion}{18:00}
+%
+% \newcommand{\integrantes}{%
+%     \begin{itemize}[leftmargin=*,topsep=0pt]
+%         \item Ana María Condori Quispe
+%         \item Carlos Eduardo Mamani Flores
+%         \item José Luis Huamán Ccari
+%     \end{itemize}
+% }
+%
+% \newcommand{\docentes}{%
+%     \begin{itemize}[leftmargin=*,topsep=0pt]
+%         \item Mg. Ricardo Calcina Ccori
+%     \end{itemize}
+% }
+
+% ====================================================================
+
+% EJEMPLO DE sections/solucion-resultados.tex
+% ====================================================================
+%
+% \seccionbox{SOLUCIÓN Y RESULTADOS}{
+%
+% \vspace{0.5em}
+%
+% \subsection*{I. EJERCICIOS RESUELTOS}
+%
+% \subsubsection*{Ejercicio 1: Crear un servidor HTTP básico}
+% \textbf{Enunciado:} 
+%
+% Cree un servidor HTTP básico usando Node.js que responda "Hola Mundo" 
+% en la ruta raíz (/).
+%
+% \vspace{0.5em}
+%
+% \textbf{Solución:}
+%
+% Para crear un servidor HTTP básico en Node.js, utilizamos el módulo 
+% integrado \texttt{http}. A continuación se muestra el código:
+%
+% \begin{lstlisting}[language=JavaScript, caption=Servidor HTTP básico]
+% const http = require('http');
+%
+% const server = http.createServer((req, res) => {
+%     if (req.url === '/') {
+%         res.writeHead(200, { 'Content-Type': 'text/plain' });
+%         res.end('Hola Mundo');
+%     }
+% });
+%
+% server.listen(3000, () => {
+%     console.log('Servidor corriendo en http://localhost:3000');
+% });
+% \end{lstlisting}
+%
+% El servidor escucha en el puerto 3000 y responde con "Hola Mundo" 
+% cuando se accede a la ruta raíz.
+%
+% \vspace{1em}
+%
+% \subsubsection*{Ejercicio 2: Crear rutas con Express}
+% \textbf{Enunciado:} 
+%
+% Implemente un servidor Express con tres rutas: GET /, GET /usuarios, 
+% y POST /usuarios.
+%
+% \vspace{0.5em}
+%
+% \textbf{Solución:}
+%
+% Express simplifica la creación de APIs REST. Instalamos Express con:
+%
+% \begin{lstlisting}[language=bash]
+% npm install express
+% \end{lstlisting}
+%
+% Luego implementamos las rutas:
+%
+% \begin{lstlisting}[language=JavaScript, caption=API REST con Express]
+% const express = require('express');
+% const app = express();
+%
+% app.use(express.json());
+%
+% let usuarios = [
+%     { id: 1, nombre: 'Juan' },
+%     { id: 2, nombre: 'Maria' }
+% ];
+%
+% // Ruta raiz
+% app.get('/', (req, res) => {
+%     res.json({ mensaje: 'API de Usuarios' });
+% });
+%
+% // Obtener todos los usuarios
+% app.get('/usuarios', (req, res) => {
+%     res.json(usuarios);
+% });
+%
+% // Crear un nuevo usuario
+% app.post('/usuarios', (req, res) => {
+%     const nuevoUsuario = {
+%         id: usuarios.length + 1,
+%         nombre: req.body.nombre
+%     };
+%     usuarios.push(nuevoUsuario);
+%     res.status(201).json(nuevoUsuario);
+% });
+%
+% app.listen(3000, () => {
+%     console.log('API corriendo en puerto 3000');
+% });
+% \end{lstlisting}
+%
+% \vspace{1.5em}
+%
+% \subsection*{II. EJERCICIOS PROPUESTOS}
+%
+% \subsubsection*{Ejercicio Propuesto 1: Validación de datos}
+% \textbf{Enunciado:} 
+%
+% Agregue validación para que el nombre del usuario no esté vacío y 
+% tenga al menos 3 caracteres.
+%
+% \vspace{0.5em}
+%
+% \textbf{Solución:}
+%
+% Implementamos middleware de validación:
+%
+% \begin{lstlisting}[language=JavaScript]
+% const validarUsuario = (req, res, next) => {
+%     const { nombre } = req.body;
+%     
+%     if (!nombre || nombre.length < 3) {
+%         return res.status(400).json({
+%             error: 'El nombre es requerido y debe tener al menos 3 caracteres'
+%         });
+%     }
+%     
+%     next();
+% };
+%
+% app.post('/usuarios', validarUsuario, (req, res) => {
+%     // ... resto del código
+% });
+% \end{lstlisting}
+%
+% \vspace{1.5em}
+%
+% \subsection*{SOLUCIÓN DEL CUESTIONARIO}
+%
+% \subsubsection*{1. ¿Qué es una API REST?}
+%
+% \textbf{Respuesta:}
+%
+% Una API REST (Representational State Transfer) es un estilo de 
+% arquitectura para diseñar servicios web que utilizan HTTP como 
+% protocolo de comunicación. Se basa en recursos identificados por URLs 
+% y utiliza los métodos HTTP (GET, POST, PUT, DELETE) para realizar 
+% operaciones CRUD.
+%
+% \vspace{1em}
+%
+% \subsubsection*{2. ¿Cuál es la diferencia entre PUT y PATCH?}
+%
+% \textbf{Respuesta:}
+%
+% \begin{itemize}
+%     \item \textbf{PUT}: Reemplaza completamente el recurso. Debe enviar 
+%     todos los campos del recurso.
+%     \item \textbf{PATCH}: Actualiza parcialmente el recurso. Solo se 
+%     envían los campos que se desean modificar.
+% \end{itemize}
+%
+% \vspace{1.5em}
+%
+% \subsection*{CONCLUSIONES}
+%
+% \begin{itemize}
+%     \item Express.js simplifica significativamente el desarrollo de 
+%     APIs REST en Node.js mediante su sistema de rutas y middleware.
+%     
+%     \item La validación de datos es fundamental para garantizar la 
+%     integridad de la información en una API.
+%     
+%     \item El uso de códigos de estado HTTP apropiados (200, 201, 400, 
+%     404, etc.) mejora la comunicación entre el cliente y el servidor.
+%     
+%     \item La arquitectura REST facilita la escalabilidad y 
+%     mantenibilidad de aplicaciones web modernas.
+% \end{itemize}
+%
+% }
+
+% ====================================================================
+
+% EJEMPLO DE sections/referencias.tex
+% ====================================================================
+%
+% \seccionbox{REFERENCIAS Y BIBLIOGRAFÍA}{}
+%
+% \vspace{0.3em}
+%
+% \contentbox{
+%     \begin{thebibliography}{9}
+%         
+%         \bibitem{express}
+%         Express.js Team. (2024). 
+%         \textit{Express.js - Fast, unopinionated, minimalist web framework}. 
+%         Recuperado de \url{https://expressjs.com/}
+%         
+%         \bibitem{nodejs}
+%         Node.js Foundation. (2024). 
+%         \textit{Node.js Documentation}. 
+%         Recuperado de \url{https://nodejs.org/docs/}
+%         
+%         \bibitem{rest}
+%         Fielding, R. T. (2000). 
+%         \textit{Architectural Styles and the Design of Network-based 
+%         Software Architectures}. 
+%         Doctoral dissertation, University of California, Irvine.
+%         
+%         \bibitem{mdn}
+%         Mozilla Developer Network. (2024). 
+%         \textit{HTTP Methods}. 
+%         Recuperado de \url{https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods}
+%         
+%     \end{thebibliography}
+% }

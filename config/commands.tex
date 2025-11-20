@@ -1,0 +1,61 @@
+% ====================================================================
+% COMANDOS PERSONALIZADOS
+% ====================================================================
+
+% Comando para crear cajas de sección con título rojo
+\newcommand{\seccionbox}[2]{%
+    \begin{tcolorbox}[
+        colback=white,
+        colframe=black,
+        boxrule=0.5pt,
+        arc=0pt,
+        boxsep=5pt,
+        left=5pt,
+        right=5pt,
+        top=5pt,
+        bottom=5pt,
+        breakable
+    ]
+    \textcolor{epis-red}{\textbf{#1}}
+    #2
+    \end{tcolorbox}
+}
+
+% Comando para crear cajas simples sin título
+\newcommand{\contentbox}[1]{%
+    \begin{tcolorbox}[
+        colback=white,
+        colframe=black,
+        boxrule=0.5pt,
+        arc=0pt,
+        boxsep=5pt,
+        left=5pt,
+        right=5pt,
+        top=5pt,
+        bottom=5pt,
+        breakable
+    ]
+    #1
+    \end{tcolorbox}
+}
+
+% Comando para tabla de información básica (portada)
+\newcommand{\infotable}[7]{%
+    \begin{tabular}{|p{0.48\textwidth}|p{0.48\textwidth}|}
+    \hline
+    \textbf{Asignatura:} & #1 \\
+    \hline
+    \multicolumn{2}{|c|}{\textbf{TÍTULO DE LA PRÁCTICA:} #2} \\
+    \hline
+    \textbf{Número de Práctica:} & #3 \\
+    \hline
+    \textbf{Año Lectivo:} & #4 \\
+    \hline
+    \textbf{Nro. Semestre:} & #5 \\
+    \hline
+    \textbf{Fecha de Presentación:} & #6 \\
+    \hline
+    \textbf{Hora de Presentación:} & #7 \\
+    \hline
+    \end{tabular}
+}

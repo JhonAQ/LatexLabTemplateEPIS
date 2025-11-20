@@ -1,0 +1,60 @@
+% ====================================================================
+% PLANTILLA DE LABORATORIO - EPIS
+% Escuela Profesional de Ingeniería de Sistemas
+% Universidad Nacional de San Agustín de Arequipa
+% ====================================================================
+
+\documentclass[12pt,a4paper]{article}
+
+% ====================================================================
+% CONFIGURACIÓN DE PAQUETES Y COMANDOS PERSONALIZADOS
+% ====================================================================
+\input{config/packages}
+\input{config/settings}
+\input{config/commands}
+
+% ====================================================================
+% HEADER PERSONALIZADO (Logo EPIS, Logo ABET, Info Universidad)
+% ====================================================================
+\input{config/header}
+
+% ====================================================================
+% INFORMACIÓN DEL LABORATORIO (Editar aquí para cada práctica)
+% ====================================================================
+\input{config/lab-info}
+
+% ====================================================================
+% INICIO DEL DOCUMENTO
+% ====================================================================
+\begin{document}
+
+% Aplicar header a todas las páginas
+\pagestyle{fancy}
+
+% ====================================================================
+% PORTADA / INFORMACIÓN BÁSICA
+% ====================================================================
+\input{sections/portada}
+
+\vspace{1em}
+
+% ====================================================================
+% SOLUCIÓN Y RESULTADOS
+% ====================================================================
+\input{sections/solucion-resultados}
+
+\vspace{1em}
+
+% ====================================================================
+% RETROALIMENTACIÓN GENERAL
+% ====================================================================
+\input{sections/retroalimentacion}
+
+\vspace{1em}
+
+% ====================================================================
+% REFERENCIAS Y BIBLIOGRAFÍA
+% ====================================================================
+\input{sections/referencias}
+
+\end{document}

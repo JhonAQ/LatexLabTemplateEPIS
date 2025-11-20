@@ -1,0 +1,36 @@
+% ====================================================================
+% CONFIGURACIÓN DEL HEADER (Encabezado en todas las páginas)
+% ====================================================================
+
+\fancypagestyle{fancy}{
+    \fancyhf{} % Limpiar headers y footers
+    
+    % Header izquierdo: Logo EPIS
+    \fancyhead[L]{%
+        \includegraphics[height=1.5cm]{assets/images/logo-epis.png}
+    }
+    
+    % Header centro: Información de la universidad
+    \fancyhead[C]{%
+        \begin{tabular}{c}
+            \textbf{\small Universidad Nacional de San Agustín de Arequipa} \\
+            \textbf{\small Escuela Profesional de Ingeniería de Sistemas} \\
+            \small Laboratorio de \asignatura
+        \end{tabular}
+    }
+    
+    % Header derecho: Logo ABET
+    \fancyhead[R]{%
+        \includegraphics[height=1.5cm]{assets/images/logo-abet.png}
+    }
+    
+    % Footer: Número de página
+    \fancyfoot[C]{\thepage}
+    
+    % Línea separadora del header
+    \renewcommand{\headrulewidth}{0.4pt}
+    \renewcommand{\footrulewidth}{0.4pt}
+}
+
+% Altura del header
+\setlength{\headheight}{50pt}
